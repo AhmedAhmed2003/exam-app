@@ -30,7 +30,6 @@ import { useDeleteAccount } from "../_hooks/use-delete-account";
 const ProfileAccount = () => {
   const { data: session, status, update } = useSession();
   const { error, mutateAsync, isPending } = useUpdateAccountProfile();
-  console.log(session);
 
   const form = useForm<AccountProfileValues>({
     resolver: zodResolver(AccountProfileScheme),
@@ -59,11 +58,11 @@ const ProfileAccount = () => {
   useEffect(() => {
     if (session) {
       form.reset({
-        firstName: session.firstName ?? "",
-        lastName: session.lastName ?? "",
-        username: session.username ?? "",
-        email: session.email ?? "",
-        phone: `+2${session.phone}`,
+        firstName: session.user.firstName ?? "",
+        lastName: session.user.lastName ?? "",
+        username: session.user.username ?? "",
+        email: session.user.email ?? "",
+        phone: `+20${session.user.phone}`,
       });
     }
   }, [session, form]);
@@ -90,7 +89,6 @@ const ProfileAccount = () => {
         onSuccess: async () => {
           // ✅ request new token/session
           await update(changed);
-          console.log("Profile updated & token refreshed");
         },
       });
     }
